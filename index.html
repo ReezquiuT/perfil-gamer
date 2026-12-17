@@ -1,23 +1,23 @@
 <!doctype html>
-<html lang="es" data-theme="combate">
+<html lang="es">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ReeZquiuT · Perfil gamer</title>
-  <meta name="description" content="Veterano táctico y completista. 3,130 logros, 2,365 h en World of Tanks, Halo y Gears of War." />
+  <title>ReeZquiuT</title>
+  <meta name="description" content="ReeZquiuT · Steam, Xbox y Discord." />
   <meta name="theme-color" content="#ff1f3d" />
 
   <meta property="og:type" content="profile" />
   <meta property="og:site_name" content="ReeZquiuT" />
-  <meta property="og:title" content="ReeZquiuT · Perfil gamer" />
-  <meta property="og:description" content="Veterano táctico y completista · 3,130 logros · 20 juegos al 100 % · World of Tanks, Halo y Gears of War." />
+  <meta property="og:title" content="ReeZquiuT" />
+  <meta property="og:description" content="Steam · Xbox · Discord" />
   <meta property="og:image" content="https://perfil-reezquiut.vercel.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="ReeZquiuT: cráneo de lobo sobre fondo rojo con efecto glitch" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ReeZquiuT · Perfil gamer" />
-  <meta name="twitter:description" content="Veterano táctico y completista · 3,130 logros · World of Tanks, Halo y Gears of War." />
+  <meta name="twitter:title" content="ReeZquiuT" />
+  <meta name="twitter:description" content="Steam · Xbox · Discord" />
   <meta name="twitter:image" content="https://perfil-reezquiut.vercel.app/og-image.png" />
 
   <link rel="icon" href="assets/favicon.png" />
@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Pantalla de entrada: el clic desbloquea el audio -->
+  <!-- Entrada: el clic permite que suene la música -->
   <div class="gate" id="gate" role="dialog" aria-label="Entrar al perfil">
     <button class="gate__btn" id="enter">
       <span class="gate__title glitch" data-text="REEZQUIUT">REEZQUIUT</span>
@@ -36,304 +36,68 @@
     <button class="gate__mute" id="enter-silent">entrar sin sonido</button>
   </div>
 
-  <!-- Fondo: cráneo con glitch -->
+  <!-- Fondo -->
   <div class="bg" aria-hidden="true">
     <div class="bg__art">
-      <!-- El cráneo gira en 3D con el scroll y muerde antes de la sección de juegos.
-           main.js clona la capa principal para el glitch y el grosor. -->
-      <div class="skull" id="skull">
-        <div class="skull__depth" id="skull-depth"></div>
-        <div class="stack stack--main">
-          <img src="assets/craneo-fondo.webp" alt="" />
-          <img src="assets/craneo-mandibula.webp" alt="" class="jaw" />
-          <img src="assets/craneo-superior.webp" alt="" />
-        </div>
-      </div>
+      <img src="assets/craneo.webp" alt="" class="bg__img" />
+      <img src="assets/craneo.webp" alt="" class="bg__img bg__img--r" />
+      <img src="assets/craneo.webp" alt="" class="bg__img bg__img--c" />
+      <img src="assets/craneo.webp" alt="" class="bg__img bg__img--slice" />
     </div>
     <div class="bg__tint"></div>
-    <div class="bg__gullet"></div>
-    <div class="bg__black"></div>
-    <!-- Fondos por sección: se funden según data-theme en <html> -->
-    <div class="theme theme--supervivencia">
-      <div class="fog fog--a"></div>
-      <div class="fog fog--b"></div>
-      <div class="ash"></div>
-      <div class="ash ash--far"></div>
-      <div class="hazard"></div>
-      <div class="flicker"></div>
-    </div>
-    <div class="theme theme--creativo">
-      <div class="stars"></div>
-      <div class="floor"></div>
-      <div class="cubes">
-        <div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
-    </div>
     <div class="bg__scan"></div>
     <div class="bg__noise"></div>
   </div>
 
-  <main class="page">
-    <header class="hero reveal">
-      <p class="tag">&gt; perfil_de_jugador.exe</p>
-      <h1 class="hero__name glitch" data-text="ReeZquiuT">ReeZquiuT</h1>
-      <p class="hero__sub">Danny · Steam nivel 21 · Xbox <span class="mono">Danny13222047</span></p>
-      <div class="links">
-        <a class="btn" href="https://steamcommunity.com/profiles/76561199218118144/" target="_blank" rel="noopener">Steam</a>
-        <a class="btn" href="https://play.xbox.com/user/Danny13222047" target="_blank" rel="noopener">Xbox</a>
-      </div>
-    </header>
+  <main class="card">
+    <p class="tag">&gt; perfil</p>
+    <h1 class="name glitch" data-text="ReeZquiuT">ReeZquiuT</h1>
+    <p class="sub">Danny</p>
 
-    <section class="stats reveal" aria-label="Estadísticas">
-      <div class="stat"><b data-count="3130">3,130</b><span>logros</span></div>
-      <div class="stat"><b data-count="602">602</b><span>logros raros</span></div>
-      <div class="stat"><b data-count="71">71</b><span>juegos en Steam</span></div>
-      <div class="stat"><b data-count="20">20</b><span>al 100 %</span></div>
+    <nav class="links" aria-label="Mis perfiles">
+      <a class="link" href="https://steamcommunity.com/profiles/76561199218118144/" target="_blank" rel="noopener">
+        <span class="link__label">Steam</span>
+        <span class="link__user">ReeZquiuT</span>
+      </a>
+      <a class="link" href="https://play.xbox.com/user/Danny13222047" target="_blank" rel="noopener">
+        <span class="link__label">Xbox</span>
+        <span class="link__user">Danny13222047</span>
+      </a>
+      <div class="link link--discord">
+        <a class="link__main" href="https://discord.com/users/687473390659174406" target="_blank" rel="noopener">
+          <span class="link__label">Discord</span>
+          <span class="link__user">ReeZquiuT</span>
+        </a>
+        <button class="copy" id="copy-discord" type="button" aria-label="Copiar usuario de Discord">copiar</button>
+      </div>
+    </nav>
+
+    <!-- Música: reproductor oficial de YouTube (Prey · Hensonn) -->
+    <section class="music" aria-label="Música de fondo">
+      <div class="music__video"><div id="yt"></div></div>
+      <div class="music__info">
+        <p class="music__now mono">sonando</p>
+        <p class="music__title">Prey</p>
+        <p class="music__artist">Hensonn</p>
+        <div class="music__controls">
+          <button class="play" id="play" type="button" aria-label="Reproducir música" aria-pressed="false">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+          </button>
+          <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <label class="vol">
+          <span class="mono">volumen</span>
+          <input type="range" id="volume" min="0" max="100" value="50" />
+        </label>
+      </div>
     </section>
 
-    <section class="panel song reveal" aria-label="Canción del perfil">
-      <div class="song__head">
-        <h2 class="h2"><span>♪</span> Canción del perfil</h2>
-        <p class="song__note mono">CRIM3S · Lost</p>
-      </div>
-      <!-- Reproductor oficial de Spotify: lo crea main.js con la API de Spotify -->
-      <div class="song__embed" id="spotify-embed">
-        <a class="btn" href="https://open.spotify.com/track/3xd4GVGAuzJGdVZLEKvWea" target="_blank" rel="noopener">Escuchar en Spotify</a>
-      </div>
-    </section>
-
-    <section class="panel class reveal">
-      <h2 class="h2"><span>01</span> Ficha de clase</h2>
-      <dl class="class__grid">
-        <div><dt>Clase</dt><dd>Veterano blindado</dd></div>
-        <div><dt>Especialidad</dt><dd>Completista</dd></div>
-        <div><dt>Estilo</dt><dd>Táctico y paciente</dd></div>
-        <div><dt>Rasgo</dt><dd>No abandona la misión</dd></div>
-      </dl>
-      <p class="class__text">Juega en escuadra, aguanta lo difícil y no suelta un juego hasta exprimirlo. Le van lo bélico, la ciencia ficción militar, el terror y, para bajar revoluciones, construir y explorar.</p>
-    </section>
-
+    <p class="credit mono">Arte del fondo: Nakhiri</p>
   </main>
 
-  <!-- Escena de la mordida: espacio vacío donde el cráneo se acerca y cierra la boca -->
-  <section class="bite" id="mordida" aria-hidden="true"></section>
-
-  <main class="page page--inside" id="juegos">
-    <section class="zone" data-theme="combate" data-track="spotify:track:3xd4GVGAuzJGdVZLEKvWea">
-      <header class="zone__head unfold">
-        <p class="tag">zona 01</p>
-        <h2 class="zone__title glitch" data-text="Combate">Combate</h2>
-        <p class="zone__sub">Shooters, competitivos y los que castigan</p>
-      </header>
-      <article class="feature panel unfold">
-        <div class="feature__head">
-          <p class="tag">juego insignia</p>
-          <h3 class="feature__title glitch" data-text="World of Tanks">World of Tanks</h3>
-        </div>
-        <div class="feature__stats"><div><b>2,365.5 h</b><span>jugadas</span></div><div><b>60/60</b><span>logros</span></div><div><b>30</b><span>logros raros</span></div></div>
-        <div class="bar"><i style="--w:100%"></i></div>
-      </article>
-      <div class="grid">
-        <article class="card unfold">
-          <h3>Halo</h3>
-          <p class="card__meta">Master Chief Collection · 208.8 h · 399/700 logros</p>
-          <div class="bar"><i style="--w:57%"></i></div>
-          <p class="card__also">También: Halo Wars DE (40.4 h · 44/75), Halo Wars 2 y Halo CE en Xbox</p>
-        </article>
-        <article class="card unfold">
-          <h3>Gears of War</h3>
-          <p class="card__meta">Xbox · Gears 3 · Gears Reloaded · E-Day</p>
-          <div class="bar bar--loop"><i style="--w:100%"></i></div>
-          <p class="card__also">Toda la saga, menos Tactics, 4 y 5</p>
-        </article>
-        <article class="card unfold">
-          <h3>Destiny 2<span class="badge">100 %</span></h3>
-          <p class="card__meta">2,242.1 h · 23/23 logros</p>
-          <div class="bar"><i style="--w:100%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Overwatch</h3>
-          <p class="card__meta">637.8 h · 32/164 logros</p>
-          <div class="bar"><i style="--w:20%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Pixel Gun 3D<span class="badge">100 %</span></h3>
-          <p class="card__meta">199.1 h · 16/16 logros</p>
-          <div class="bar"><i style="--w:100%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>PAYDAY 2</h3>
-          <p class="card__meta">152.8 h · 177/1342 logros</p>
-          <div class="bar"><i style="--w:13%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Titanfall 2<span class="badge">100 %</span></h3>
-          <p class="card__meta">53.1 h · 50/50 logros</p>
-          <div class="bar"><i style="--w:100%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Call of Duty: MW3 (2011)</h3>
-          <p class="card__meta">48.3 h · 62/76 logros</p>
-          <div class="bar"><i style="--w:82%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Hotline Miami 2<span class="badge">100 %</span></h3>
-          <p class="card__meta">26.8 h · 29/29 logros</p>
-          <div class="bar"><i style="--w:100%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Super Meat Boy<span class="badge">100 %</span></h3>
-          <p class="card__meta">21.9 h · 48/48 logros</p>
-          <div class="bar"><i style="--w:100%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Counter-Strike 2<span class="badge">100 %</span></h3>
-          <p class="card__meta">15 h · 1/1 logros</p>
-          <div class="bar"><i style="--w:100%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Far Cry 3 Blood Dragon<span class="badge">100 %</span></h3>
-          <p class="card__meta">12.3 h · 19/19 logros</p>
-          <div class="bar"><i style="--w:100%"></i></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="zone" data-theme="supervivencia" data-track="spotify:track:25taNuVk3salxGK8Odlxzl">
-      <header class="zone__head unfold">
-        <p class="tag">zona 02</p>
-        <h2 class="zone__title glitch" data-text="Supervivencia">Supervivencia</h2>
-        <p class="zone__sub">Zombis, ruinas y el fin del mundo</p>
-      </header>
-      <article class="feature panel unfold">
-        <div class="feature__head">
-          <p class="tag">último en pie</p>
-          <h3 class="feature__title glitch" data-text="Dying Light 2">Dying Light 2</h3>
-        </div>
-        <div class="feature__stats"><div><b>106.5 h</b><span>jugadas</span></div><div><b>65/65</b><span>logros</span></div><div><b>100 %</b><span>completado</span></div></div>
-        <div class="bar"><i style="--w:100%"></i></div>
-      </article>
-      <div class="grid">
-        <article class="card unfold">
-          <h3>REDCON<span class="badge">100 %</span></h3>
-          <p class="card__meta">263 h · 5/5 logros</p>
-          <div class="bar"><i style="--w:100%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Fallout 4</h3>
-          <p class="card__meta">224.1 h · 37/84 logros</p>
-          <div class="bar"><i style="--w:44%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Plants vs. Zombies<span class="badge">100 %</span></h3>
-          <p class="card__meta">187.2 h · 21/21 logros</p>
-          <div class="bar"><i style="--w:100%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Outlast</h3>
-          <p class="card__meta">151.6 h · 2/14 logros</p>
-          <div class="bar"><i style="--w:14%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Dying Light</h3>
-          <p class="card__meta">69.6 h · 53/78 logros</p>
-          <div class="bar"><i style="--w:68%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Subnautica<span class="badge">100 %</span></h3>
-          <p class="card__meta">67.2 h · 17/17 logros</p>
-          <div class="bar"><i style="--w:100%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Fallout Shelter<span class="badge">100 %</span></h3>
-          <p class="card__meta">42.9 h · 35/35 logros</p>
-          <div class="bar"><i style="--w:100%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Sons of the Forest<span class="badge">100 %</span></h3>
-          <p class="card__meta">27.9 h · 32/32 logros</p>
-          <div class="bar"><i style="--w:100%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Escape the Backrooms</h3>
-          <p class="card__meta">17.1 h · 30/34 logros · también en Xbox</p>
-          <div class="bar"><i style="--w:88%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Left 4 Dead 2</h3>
-          <p class="card__meta">8.2 h · 6/101 logros</p>
-          <div class="bar"><i style="--w:6%"></i></div>
-        </article>
-      </div>
-      <p class="zone__more unfold">También: Dead Island, Metro 2033 Redux</p>
-    </section>
-
-    <section class="zone" data-theme="creativo" data-track="spotify:track:3RrLvcqEb2Ke9J8SLPpdNk">
-      <header class="zone__head unfold">
-        <p class="tag">zona 03</p>
-        <h2 class="zone__title glitch" data-text="Creativo">Creativo</h2>
-        <p class="zone__sub">Construir, explorar y hacer el caos con amigos</p>
-      </header>
-      <article class="feature panel unfold">
-        <div class="feature__head">
-          <p class="tag">bloque por bloque</p>
-          <h3 class="feature__title glitch" data-text="Minecraft">Minecraft</h3>
-        </div>
-        <div class="feature__stats"><div><b>Xbox</b><span>plataforma</span></div></div>
-        <div class="bar"><i style="--w:100%"></i></div>
-      </article>
-      <div class="grid">
-        <article class="card unfold">
-          <h3>Cities: Skylines</h3>
-          <p class="card__meta">17.8 h · Steam</p>
-          <div class="bar"><i style="--w:30%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>PEAK</h3>
-          <p class="card__meta">8.2 h · 14/64 logros</p>
-          <div class="bar"><i style="--w:22%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Gang Beasts</h3>
-          <p class="card__meta">Xbox</p>
-          <div class="bar bar--loop"><i style="--w:100%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Brawlhalla</h3>
-          <p class="card__meta">Xbox</p>
-          <div class="bar bar--loop"><i style="--w:100%"></i></div>
-        </article>
-        <article class="card unfold">
-          <h3>Rabbids Party of Legends</h3>
-          <p class="card__meta">Xbox</p>
-          <div class="bar bar--loop"><i style="--w:100%"></i></div>
-        </article>
-      </div>
-    </section>
-
-    <footer class="foot">
-      <p>Arte del personaje: <b>Nakhiri</b></p>
-      <p class="mono">Música vía Spotify: Lost (CRIM3S) · The Mark (Olivier Deriviere) · Concrete Halls (C418) · datos de Steam y Xbox</p>
-    </footer>
-  </main>
-
-  <!-- Reproductor -->
-  <div class="player" id="player" aria-label="Música de fondo">
-    <button class="player__btn" id="play" aria-label="Reproducir música" aria-pressed="false">
-      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
-      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-    </button>
-    <div class="player__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <p class="player__track"><b>Lost</b><span>CRIM3S</span></p>
-  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="main.js"></script>
-  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>
