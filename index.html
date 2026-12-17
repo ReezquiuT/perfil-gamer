@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://perfil-reezquiut.vercel.app/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="ReeZquiuT: cráneo de lobo sobre fondo rojo con efecto glitch" />
+  <meta property="og:image:alt" content="ReeZquiuT: auto haciendo drift de noche con efecto glitch rojo" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ReeZquiuT" />
   <meta name="twitter:description" content="Steam · Xbox · Discord" />
@@ -37,13 +37,10 @@
   </div>
 
   <!-- Fondo -->
-  <div class="bg" aria-hidden="true">
-    <div class="bg__art">
-      <img src="assets/craneo.webp" alt="" class="bg__img" />
-      <img src="assets/craneo.webp" alt="" class="bg__img bg__img--r" />
-      <img src="assets/craneo.webp" alt="" class="bg__img bg__img--c" />
-      <img src="assets/craneo.webp" alt="" class="bg__img bg__img--slice" />
-    </div>
+  <div class="bg is-idle" id="bg" aria-hidden="true">
+    <video class="bg__video" id="bgvideo" src="assets/fondo-drift.mp4" poster="assets/fondo-drift.jpg"
+      muted loop playsinline autoplay preload="auto"></video>
+    <div class="bg__bars"><i></i><i></i><i></i></div>
     <div class="bg__tint"></div>
     <div class="bg__scan"></div>
     <div class="bg__noise"></div>
@@ -72,32 +69,36 @@
       </div>
     </nav>
 
-    <!-- Música: reproductor oficial de YouTube (Prey · Hensonn) -->
-    <section class="music" aria-label="Música de fondo">
-      <div class="music__video"><div id="yt"></div></div>
-      <div class="music__info">
-        <p class="music__now mono">sonando</p>
-        <p class="music__title">Prey</p>
-        <p class="music__artist">Hensonn</p>
-        <div class="music__controls">
-          <button class="play" id="play" type="button" aria-label="Reproducir música" aria-pressed="false">
-            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
-            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-          </button>
-          <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        </div>
-        <label class="vol">
-          <span class="mono">volumen</span>
-          <input type="range" id="volume" min="0" max="100" value="50" />
-        </label>
-      </div>
-    </section>
-
-    <p class="credit mono">Arte del fondo: Nakhiri</p>
+    <p class="credit mono">Video de fondo: Djimmer Koster · Pexels</p>
   </main>
+
+  <!-- Música: reproductor oficial de Spotify (Prey · Hensonn), abajo a la derecha -->
+  <aside class="player" id="player" aria-label="Música de fondo">
+    <div class="player__bar">
+      <button class="play" id="play" type="button" aria-label="Reproducir música" aria-pressed="false">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      </button>
+      <div class="player__info">
+        <b>Prey</b>
+        <span>Hensonn</span>
+      </div>
+      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <button class="player__fold" id="fold" type="button" aria-expanded="true" aria-controls="spotify" aria-label="Ocultar reproductor de Spotify">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+    <div class="player__spotify" id="spotify">
+      <div id="spotify-embed">
+        <a href="https://open.spotify.com/track/4gGZs8hhwQERYcwLCn7OF7" target="_blank" rel="noopener">Escuchar Prey en Spotify</a>
+      </div>
+      <p class="player__note mono">el volumen se ajusta en tu dispositivo</p>
+    </div>
+  </aside>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="main.js"></script>
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>
